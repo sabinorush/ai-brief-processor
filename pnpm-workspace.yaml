@@ -1,0 +1,13 @@
+packages:
+  - backend
+  - frontend
+  - packages/*
+
+onlyBuiltDependencies:
+  - esbuild
+  - msgpackr-extract
+  - unrs-resolver
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: true
+  unrs-resolver: true

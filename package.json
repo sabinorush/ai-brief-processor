@@ -1,0 +1,33 @@
+{
+  "name": "brief-processor",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "predev:api": "pnpm build:contracts",
+    "dev:api": "pnpm --filter @brief-processor/backend dev:api",
+    "predev:worker": "pnpm build:contracts",
+    "dev:worker": "pnpm --filter @brief-processor/backend dev:worker",
+    "predev:frontend": "pnpm build:contracts",
+    "dev:frontend": "pnpm --filter @brief-processor/frontend dev",
+    "dev:contracts": "pnpm --filter @brief-processor/contracts dev",
+    "build": "pnpm --filter @brief-processor/contracts build && pnpm --filter @brief-processor/backend build && pnpm --filter @brief-processor/frontend build",
+    "prebuild:backend": "pnpm build:contracts",
+    "build:backend": "pnpm --filter @brief-processor/backend build",
+    "prebuild:frontend": "pnpm build:contracts",
+    "build:frontend": "pnpm --filter @brief-processor/frontend build",
+    "build:contracts": "pnpm --filter @brief-processor/contracts build",
+    "lint": "pnpm --recursive lint",
+    "lint:fix": "pnpm --recursive --if-present lint:fix",
+    "test": "pnpm build:contracts && pnpm --recursive --if-present test",
+    "pretest:backend": "pnpm build:contracts",
+    "test:backend": "pnpm --filter @brief-processor/backend test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}
